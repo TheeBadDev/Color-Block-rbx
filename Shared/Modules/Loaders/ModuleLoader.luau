@@ -9,11 +9,6 @@ const INIT_TIMEOUT = 5
 const LOG_PREFIX = '[ModuleLoader]'
 
 
--- Loaded automatically by every Fire() call, direct children only, no extension required
-const SHARED_LOGIC_FOLDER = ReplicatedStorage.Shared.Logic
-
-local hasLoadedSharedLogic = false
-
 
 export type Failure = {
 	Module: ModuleScript,
@@ -170,13 +165,6 @@ return {
 
 		const failures: { Failure } = {}
 		const moduleScripts = collectModules(folder, extension)
-
-		if not hasLoadedSharedLogic and folder ~= SHARED_LOGIC_FOLDER then
-			hasLoadedSharedLogic = true
-			for _, moduleScript in collectModules(SHARED_LOGIC_FOLDER, nil) do
-				table.insert(moduleScripts, moduleScript)
-			end
-		end
 
 		const results = requireModules(failures, moduleScripts)
 
