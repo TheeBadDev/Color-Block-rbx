@@ -1,10 +1,12 @@
 
 
-const Intermission = require(script.Intermission)
+const addPlayersToRound = require(script.addPlayersToRound)
+const startIntermission = require(script.startIntermission)
 
 
 local function restartRoundLoop()
-    Intermission.Fire()
+    startIntermission.Fire()
+    addPlayersToRound.Fire()
 end
 
 
