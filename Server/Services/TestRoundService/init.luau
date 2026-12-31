@@ -1,20 +1,30 @@
 const ServerScriptService = game:GetService("ServerScriptService")
 
 
-const MapManager = require(ServerScriptService.Server.Modules.MapManager)
+
+
+const createCollisionBlocks = require(script.Blocks.createCollisionBlocks)
 const addPlayersToRound = require(script.addPlayersToRound)
 const startIntermission = require(script.startIntermission)
 
 
-local function restartRoundLoop()
+
+local function startRoundLoop()
+
+end
+
+
+local function restartRound()
     startIntermission.Fire()
-    MapManager.Generate()
+    createCollisionBlocks()
     addPlayersToRound.Fire()
+
+    startRoundLoop()
 end
 
 
 return {
     Main = function()
-        restartRoundLoop()
+        restartRound()
     end
 }

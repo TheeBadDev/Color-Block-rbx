@@ -1,9 +1,8 @@
 
 const ReplicatedStorage = game:GetService("ReplicatedStorage")
-const ServerScriptService = game:GetService("ServerScriptService")
 
 
-const createBlock = require(ServerScriptService.Server.Modules.MapManager.createBlock)
+const createBlock = require(script.Parent.createBlock)
 
 
 const mapFolder = workspace.Map
@@ -26,7 +25,15 @@ const columns = columnCount.Value
 const rows = math.ceil(blockCount.Value / columns)
 
 
-local function GenerateCollisionBlocks()
+
+-- local function SetAllCollisionBlockVisibility(value: boolean)
+-- 	for _, block: BasePart in blockFolder:GetChildren() do
+-- 		block.Transparency = value and 0 or 1
+-- 	end
+-- end
+
+
+return function ()
 	blockFolder:ClearAllChildren()
 	
 	for index = 1, blockCount.Value do
@@ -40,16 +47,3 @@ local function GenerateCollisionBlocks()
 		newBlock.Color = if (row + column) % 2 == 0 then WHITE else GRAY
 	end
 end
-
-
-local function SetAllCollisionBlockVisibility(value: boolean)
-	for _, block: BasePart in blockFolder:GetChildren() do
-		block.Transparency = value and 0 or 1
-	end
-end
-
-
-return {
-	Generate = GenerateCollisionBlocks,
-	SetAllVisible = SetAllCollisionBlockVisibility,
-}
