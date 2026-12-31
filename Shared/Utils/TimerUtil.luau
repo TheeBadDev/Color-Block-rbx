@@ -21,11 +21,13 @@ end
 	60 - 1:00
 	3600 - 1:00:00
 ]]
-const function StartCountDown(durationInSeconds: number, textLabel: TextLabel)
-	const endTime = os.clock() + durationInSeconds
+const function StartCountDown(durationInSeconds: number, textLabel: TextLabel, tickSpeed: number?)
+	const speed = tickSpeed or 1
+	assert(speed > 0, "tickSpeed must be above 0")
+	const endTime = os.clock() + durationInSeconds / speed
 
 	while true do
-		const timeLeft = math.max(endTime - os.clock(), 0)
+		const timeLeft = math.max(endTime - os.clock(), 0) * speed
 		const shown = math.ceil(timeLeft)
 		textLabel.Text = formatTime(shown)
 
@@ -33,7 +35,7 @@ const function StartCountDown(durationInSeconds: number, textLabel: TextLabel)
 			break
 		end
 
-		task.wait(timeLeft - (shown - 1))
+		task.wait((timeLeft - (shown - 1)) / speed)
 	end
 end
 
