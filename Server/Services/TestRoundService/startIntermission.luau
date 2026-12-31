@@ -6,17 +6,17 @@ const SyncUI = require(ReplicatedStorage.Shared.Modules.SyncUI)
 const TimerUtil = require(ReplicatedStorage.Shared.Utils.TimerUtil)
 
 
-const ScreenGui = ReplicatedStorage.Assets.ScreenGui.Intermission
+const IntermissionScreenGui = ReplicatedStorage.Assets.ScreenGui.Intermission
 const IntermissionConfig = ReplicatedStorage.Configs.Intermission
 
 
 local function StartIntermission()
-    const screenGui = ScreenGui:Clone()
+    const screenGui = SyncUI.Fire(IntermissionScreenGui)
     const countdownLabel: TextLabel = screenGui.TimerFrame.Timer
 
-    SyncUI.Fire(screenGui)
-
     TimerUtil.CountDown(IntermissionConfig.Duration.Value, countdownLabel)
+
+    screenGui:Destroy()
 end
 
 

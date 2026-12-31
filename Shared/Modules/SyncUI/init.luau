@@ -26,7 +26,9 @@ end
 
 
 local function CreateSyncedUI(screenGui: ScreenGui)
-    screenGui.Parent = Folder
+    const screenGuiClone = screenGui:Clone()
+    screenGuiClone.Parent = Folder
+    return screenGuiClone
 end
 
 return {
